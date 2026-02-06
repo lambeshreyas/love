@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Damini ❤️</title>
+    <!-- Importing a romantic font -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #ff4d6a;
+            --soft-pink: #ffebee;
+            --dark-red: #d32f2f;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
+            font-family: 'Quicksand', sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* Floating Hearts Animation */
+        .bg-heart {
+            position: absolute;
+            color: rgba(255, 77, 106, 0.2);
+            font-size: 20px;
+            user-select: none;
+            pointer-events: none;
+            z-index: 0;
+            animation: floatUp 6s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 2.5rem 1.5rem;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(255, 77, 106, 0.2);
+            width: 85%;
+            max-width: 380px;
+            position: relative;
+            z-index: 10;
+            border: 2px solid white;
+            backdrop-filter: blur(5px);
+        }
+
+        .main-heart {
+            color: var(--primary-pink);
+            font-size: 60px;
+            margin-bottom: 1rem;
+            display: inline-block;
+            animation: heartbeat 1.2s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            15% { transform: scale(1.3); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.15); }
+            60% { transform: scale(1); }
+        }
+
+        h1 {
+            color: var(--dark-red);
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            line-height: 1.4;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+            min-height: 60px;
+            position: relative;
+        }
+
+        button {
+            padding: 15px 35px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-weight: 600;
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        #yesBtn {
+            background-color: var(--primary-pink);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 77, 106, 0.4);
+            z-index: 2;
+        }
+
+        #yesBtn:active {
+            transform: scale(0.9);
+        }
+
+        #noBtn {
+            background-color: #f5f5f5;
+            color: #777;
+            position: absolute;
+            white-space: nowrap;
+            z-index: 1;
+        }
+
+        /* Success Overlay */
+        #successMessage {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            z-index: 1000;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        #successMessage h2 {
+            color: var(--dark-red);
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            margin: 10px 0;
+        }
+
+        .flower-icon {
+            font-size: 50px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Hearts -->
+    <script>
+        for (let i = 0; i < 15; i++) {
+            const heart = document.createElement('div');
+            heart.className = 'bg-heart';
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            document.body.appendChild(heart);
+        }
+    </script>
+
+    <div class="container" id="mainContainer">
+        <div class="main-heart">❤️</div>
+        <h1>Miss. Damini Pimpalshende, <br>Will you be my valentine?</h1>
+        
+        <div class="buttons" id="btnContainer">
+            <button id="yesBtn" onclick="showSuccess()">Yes!</button>
+            <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()">No</button>
+        </div>
+    </div>
+
+    <div id="successMessage">
+        <div class="main-heart">💖</div>
+        <h2>Yay! See you soon!</h2>
+        <p style="font-size: 1.2rem; color: #555;">I love you! 🌹</p>
+        <div class="flower-icon">💐✨</div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const container = document.getElementById('mainContainer');
+
+        // Center the No button initially relative to the Yes button
+        window.onload = () => {
+            resetNoButton();
+        };
+
+        function resetNoButton() {
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = '60%'; 
+            noBtn.style.top = '20px';
+        }
+
+        function moveButton() {
+            // Get screen dimensions
+            const screenWidth = window.innerWidth;
+            const screenHeight = window.innerHeight;
+            
+            // Generate random positions but keep within visible screen
+            // padding of 50px to ensure it doesn't go off-edge
+            const padding = 60;
+            const randomX = Math.max(padding, Math.min(screenWidth - noBtn.offsetWidth - padding, Math.random() * screenWidth));
+            const randomY = Math.max(padding, Math.min(screenHeight - noBtn.offsetHeight - padding, Math.random() * screenHeight));
+            
+            // Move button to body level or absolute within viewport
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+            
+            // Optional: Make "Yes" button slightly bigger every time she tries to click "No"
+            const yesBtn = document.getElementById('yesBtn');
+            const currentSize = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+            if (currentSize < 40) { // Limit growth
+                yesBtn.style.fontSize = (currentSize + 2) + 'px';
+                yesBtn.style.padding = (parseFloat(window.getComputedStyle(yesBtn).paddingTop) + 1) + 'px ' + 
+                                       (parseFloat(window.getComputedStyle(yesBtn).paddingLeft) + 2) + 'px';
+            }
+        }
+
+        function showSuccess() {
+            const success = document.getElementById('successMessage');
+            success.style.display = 'flex';
+            
+            // Create extra confetti hearts
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'bg-heart';
+                    heart.innerHTML = '🌸';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.animationDuration = '2s';
+                    heart.style.zIndex = '1001';
+                    document.body.appendChild(heart);
+                }, i * 100);
+            }
+        }
+    </script>
+</body>
+</html>
